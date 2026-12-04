@@ -22,36 +22,106 @@
     </header>
     <main>
         <section id="hero">
-            <p class="hero-kicker">could have a kicker before</p>
-            <h1 class="hero-title">big big catch</h1>
-            <p class="hero-description">add a description of your hero section here</p>
+            <p class="hero-kicker">creative mind. emerging designer.</p>
+            <h1 class="hero-title">Campbell Santellana</h1>
+            <p class="hero-description">Aspiring UX/UI designer exploring the intersection of creativity, technology,
+                and user-centered design.</p>
+            <div class="hero-photo">
+                <img src="assets/images/hero.webp"
+                    alt="a young woman kneeling in a field of flowers smiling at the camera." loading="eager"
+                    fetchpriority="high">
+            </div>
         </section>
         <section id="about">
             <h2>About Me</h2>
-            <p>I need to fill this in about me!</p>
+            <p>I'm a junior at Texas Tech University studying Arts, Media, and Technology, with concentrations in
+                Digital Narrative Arts, Drawing, and Creative Media Industries. I'm also pursuing certificates in User
+                Experience and Professional Workplace Communication as I continue developing my skills in digital design
+                and communication.
+
+                Originally from Wichita Falls, Texas, I'm interested in the intersection of creativity, technology, and
+                design, particularly how thoughtful design can shape meaningful digital experiences. Through my
+                coursework and experience as a Public Information Office intern, I've explored web design, digital
+                content creation, and visual communication. I'm continuing to build my skills in UX/UI design with the
+                goal of creating intuitive, engaging, and user-centered experiences.</p>
         </section>
         <section id="work">
             <h2>My Work</h2>
             <article class="article-card">
-                <img src="fill this in"
-                alt="fill this in">
+                <img src="assets/images/happy-250.webp" alt="an office closed graphic with a clear sky and flag bowing in the wind with the text happy 250 america.">
                 <p class="card-kicker">kicker of project of you want</p>
                 <h3 class="card-title">title of project</h3>
                 <p class="card-description">add description of project here</p>
             </article>
-
         </section>
-        <section id="skills">
-            <h2>Skills</h2>
-            <ul>
-                <li>should i list skills here?</li>
-                <li>other skill</li>
-                <li>one more skill</li>
-            </ul>
+
+        <!--I use Chatgpt to help me with the div's on the card grid-->
+        <section class="skills" id="skills">
+            <div class="skill-header">
+                <h2>Skills &amp; Expertise</h2>
+                <p>Creative tools, technical knowledge, and strengths</p>
+            </div>
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <div class="skill-card-heading">
+                        <h3>Proficient With</h3>
+                    </div>
+                    <ul>
+                        <li>Canva</li>
+                        <li>Adobe Photoshop</li>
+                        <li>Adobe Illustrator</li>
+                        <li>Adobe InDesign</li>
+                        <li>CapCut</li>
+                        <li>Microsoft Office Suite</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-card-heading">
+                        <h3>Familiar With</h3>
+                    </div>
+                    <ul>
+                        <li>Visual Studio Code</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>Figma</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-card-heading">
+                        <h3>Strengths</h3>
+                    </div>
+                    <ul>
+                        <li>Quick Learner</li>
+                        <li>Creative Problem-Solving</li>
+                        <li>Attention to Detail</li>
+                        <li>Adaptability</li>
+                    </ul>
+                </div>
+            </div>
+
         </section>
         <section id="contact">
             <h2>Contact Me!</h2>
+            <p>Interested in working together or connecting? Feel free to reach out. I'd love to hear from you!</p>
+            <!-- i totatally just copied and pasted your contact form and editied it :)-->
+            <form class="join-form" action="#">
+                <p class="form-field">
+                    <label for="name" class="form-label">Full Name</label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="John Doe">
+                </p>
+                <p class="form-field">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="john.doe@example.com">
+                </p>
 
+                <p class="form-field form-field-full">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" name="message" class="form-input" rows="4"></textarea>
+                </p>
+                <button type="submit" class="form-button">Send &rarr;</button>
+            </form>
         </section>
     </main>
     <footer>
