@@ -1,0 +1,200 @@
+:root {
+    --color-background: #FBFEFF;
+    --color-text: #090D10;
+    --color-main: #1ea1e2;
+    --color-accent: #253e75;
+    --color-link: #1000a2;
+
+    --font-display: "Crimson Text", serif;
+    --font-body: "Work Sans", sans-serif;
+
+    --font-small: 0.875rem;
+    --font-base: 1rem;
+    --font-lg: 1.25rem;
+    --font-xl: 1.5rem;
+    --font-hero: 2.5rem;
+
+    --space-lg: 1.5rem;
+    --space-section: 3rem;
+
+    --radius: 5px;
+
+    --leading-tight: 1.2;
+    --leading-base: 1.5;
+
+    --header-letter-spacing: -0.05em;
+    --body-letter-spacing: 0.05em;
+}
+
+/*this was stolen from your code*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* borrowing this as well*/
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-base);
+    line-height: var(--leading-base);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/*everything from the previous comment to now is borrowed from yuor code and altered to fit mine.*/
+
+h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: var(--header-letter-spacing);
+}
+
+h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: var(--header-letter-spacing);
+}
+
+h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: var(--header-letter-spacing);
+}
+/*SITE HEADER STYLES*/
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+/*everything after this that is related to the header was copied from the mid semester project and altered*/
+.menu-toggle {
+    /* TODO 21: HAMBURGER STEP 2: Hide the checkbox completely. Clicking the hamburger label will still tick it. */
+    display: none;
+}
+
+.hamburger {
+    /* TODO 22: HAMBURGER STEP 3: The hamburger holds 3 bars. Make it a flex container... */
+    display: flex;
+    /* TODO 23: ...and stack the 3 bars on top of each other. */
+    flex-direction: column;
+    gap: 5px;
+    padding: 0.7rem 0.6rem;
+    border: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+}
+
+.hamburger span {
+    display: block;
+    /* TODO 24: HAMBURGER STEP 4: Draw the bars. Make each bar 26px wide... */
+    width: 26px;
+    /* TODO 25: ...and 3px tall. */
+    height: 3px;
+    background-color: var(--color-main);
+    /* TODO 26: HAMBURGER STEP 8a: Make the bars change smoothly when the menu opens: transition the transform over 0.3 seconds with ease. */
+    transition: transform .3s ease;
+}
+
+.nav-menu {
+    /* TODO 27: HAMBURGER STEP 5: On phones the menu should float OVER the page instead of pushing it down. Take it out of the normal flow (position). */
+    position: absolute;
+    /* TODO 28: Place the menu right under the navbar (100% from the top of the navbar). */
+    top: 100%;
+    left: 0;
+    right: 0;
+    /* TODO 29: HAMBURGER STEP 6: Hide the menu. It stays hidden until the checkbox is checked (the :checked TODO below). */
+    display: none;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--color-background);
+    border: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+    z-index: 10000;
+}
+
+.menu-toggle:checked~.nav-menu {
+    /* TODO 30: HAMBURGER STEP 7: THE MAGIC LINE. When the menu checkbox is checked (:checked), show the menu as a flex container. */
+    display: flex;
+}
+
+.menu-toggle:checked~.hamburger span:nth-child(1) {
+    /* TODO 31: HAMBURGER STEP 8b: When the menu is open, turn the TOP bar into half of an X: move it down 8px (translateY), then rotate it 45 degrees. */
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle:checked~.hamburger span:nth-child(2) {
+    /* TODO 32: HAMBURGER STEP 8c: When the menu is open, make the MIDDLE bar disappear by scaling it to 0. */
+    transform: scale(0);
+}
+
+.menu-toggle:checked~.hamburger span:nth-child(3) {
+    /* TODO 33: HAMBURGER STEP 8d: When the menu is open, turn the BOTTOM bar into the other half of the X: move it up 8px, then rotate it -45 degrees. */
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 0.4rem 0;
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: .5rem 1.5rem;
+}
+
+
+.nav-link {
+    font-family: var(--font-display);
+    font-size: var(--font-lg);
+    font-weight: 400;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: var(--font-xl);
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.logo-accent {
+    color: var(--color-accent);
+}
