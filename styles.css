@@ -1,7 +1,7 @@
 :root {
     --color-background: #FBFEFF;
     --color-text: #090D10;
-    --color-main: #1ea1e2;
+    --color-main: #66c2f0;
     --color-accent: #253e75;
     --color-link: #1000a2;
 
@@ -22,7 +22,7 @@
     --leading-tight: 1.2;
     --leading-base: 1.5;
 
-    --header-letter-spacing: -0.05em;
+    --header-letter-spacing: .02rem;
     --body-letter-spacing: 0.05em;
 }
 
@@ -48,6 +48,11 @@ body {
     line-height: var(--leading-base);
 }
 
+main { /*added by VScode*/
+    padding-inline: clamp(1rem, 5vw, 4rem);
+}
+
+
 img {
     display: block;
     max-width: 100%;
@@ -70,21 +75,7 @@ a:hover {
 
 /*everything from the previous comment to now is borrowed from yuor code and altered to fit mine.*/
 
-h1 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: var(--header-letter-spacing);
-}
-
-h2 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: var(--header-letter-spacing);
-}
-
-h3 {
+h1, h2, h3 {
     font-family: var(--font-display);
     font-weight: 800;
     line-height: 1.05;
@@ -95,6 +86,7 @@ h3 {
     position: sticky;
     top: 0;
     z-index: 10;
+    background-color: var(--color-main);
 }
 /*everything after this that is related to the header was copied from the mid semester project and altered*/
 .menu-toggle {
@@ -119,7 +111,7 @@ h3 {
     width: 26px;
     /* TODO 25: ...and 3px tall. */
     height: 3px;
-    background-color: var(--color-main);
+    background-color: var(--color-background);
     /* TODO 26: HAMBURGER STEP 8a: Make the bars change smoothly when the menu opens: transition the transform over 0.3 seconds with ease. */
     transition: transform .3s ease;
 }
@@ -197,4 +189,20 @@ h3 {
 
 .logo-accent {
     color: var(--color-accent);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-section);
+    align-items: center;
+    padding: var(--space-section) 0;
+}
+
+.hero-photo img { /*added by VScode*/
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius);
 }

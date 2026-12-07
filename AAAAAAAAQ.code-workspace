@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"path": "../1Santellana_mid-project 2"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../week 7/grid-code"
+		},
+		{
+			"path": "../assignment-9-sample-code"
+		},
+		{
+			"path": "../my-site"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "CSANTELLANA.GITHUB.IO"
+	}
+}
