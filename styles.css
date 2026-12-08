@@ -79,8 +79,15 @@ a:hover {
     color: var(--color-accent);
 }
 
-:focus-visible {
-    outline: 3px solid var(--color-accent);
+
+/* Focus ring that shows up on the dark header */
+.site-header :focus-visible {
+    outline-color: var(--color-secondary);
+}
+
+/* When the hidden checkbox has focus, draw the ring on the hamburger instead */
+.menu-toggle:focus-visible + .hamburger {
+    outline: 3px solid var(--color-secondary);
     outline-offset: 3px;
 }
 
@@ -140,12 +147,6 @@ p {
     color: var(--color-text);
 }
 
-/* MOBILE NAVIGATION */
-
-.menu-toggle {
-    display: none;
-}
-
 .hamburger {
     display: flex;
     flex-direction: column;
@@ -176,20 +177,33 @@ p {
     z-index: 10000;
 }
 
-.menu-toggle:checked~.nav-menu {
+.close-menu { /*Everything between close menu and the hero was provide by claude to better accesibilty. it fixed the previous code i used for the mid assignment.*/
+    display: none;
+}
+
+.nav-menu:target {
     display: flex;
     border-bottom: 3px solid var(--color-accent);
 }
 
-.menu-toggle:checked~.hamburger span:nth-child(1) {
+/* While the menu is open, swap the hamburger for the X */
+.navbar:has(.nav-menu:target) .open-menu {
+    display: none;
+}
+
+.navbar:has(.nav-menu:target) .close-menu {
+    display: flex;
+}
+
+.close-menu span:nth-child(1) {
     transform: translateY(8px) rotate(45deg);
 }
 
-.menu-toggle:checked~.hamburger span:nth-child(2) {
+.close-menu span:nth-child(2) {
     transform: scale(0);
 }
 
-.menu-toggle:checked~.hamburger span:nth-child(3) {
+.close-menu span:nth-child(3) {
     transform: translateY(-8px) rotate(-45deg);
 }
 
@@ -352,7 +366,7 @@ section {
 }
 
 .skill-header,
-.work-header,
+.work-header
 {
 margin-bottom: 2rem;
 }
