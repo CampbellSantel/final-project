@@ -21,6 +21,6 @@ desktop
     SEO : 100
 
 mobile
-    performace : 85
+    performace : 89
     accessibility : 96
     SEO : 100
