@@ -1,4 +1,3 @@
-
 :root {
     /* COLORS */
     --color-background: #ffffff;
@@ -166,19 +165,20 @@ h3 {
     z-index: 10000;
 }
 
-.menu-toggle:checked ~ .nav-menu {
+.menu-toggle:checked~.nav-menu {
     display: flex;
+    border-bottom: 3px solid var(--color-accent);
 }
 
-.menu-toggle:checked ~ .hamburger span:nth-child(1) {
+.menu-toggle:checked~.hamburger span:nth-child(1) {
     transform: translateY(8px) rotate(45deg);
 }
 
-.menu-toggle:checked ~ .hamburger span:nth-child(2) {
+.menu-toggle:checked~.hamburger span:nth-child(2) {
     transform: scale(0);
 }
 
-.menu-toggle:checked ~ .hamburger span:nth-child(3) {
+.menu-toggle:checked~.hamburger span:nth-child(3) {
     transform: translateY(-8px) rotate(-45deg);
 }
 
@@ -247,7 +247,7 @@ h3 {
 /* GENERAL SECTIONS */
 
 section {
-    min-height: 75vh;
+    min-height: auto;
 }
 
 /* ABOUT ME SECTION */
@@ -276,6 +276,14 @@ section {
 }
 
 /* MY WORK SECTION */
+#work {
+    padding: var(--space-section) 0;
+    text-align: center;
+}
+
+#work, .skills {
+    padding-block: 3rem;
+}
 
 .work-grid {
     display: grid;
@@ -347,17 +355,17 @@ section {
     text-align: center;
 }
 
-.skill-header {
+.skill-header, .work-header, {
     margin-bottom: 2rem;
 }
 
-.skill-header h2 {
+.skill-header h2, .work-header h2 {
     margin: 0 0 0.75rem;
     font-size: var(--font-section-title);
     color: var(--color-accent);
 }
 
-.skill-header p {
+.skill-header p, .work-header p {
     margin: 0;
     color: var(--color-link);
     font-size: var(--font-lg);
@@ -392,7 +400,7 @@ section {
 
 /* CARD HEADINGS */
 
-.skill-card-heading {
+.skill-card-heading, .work-header, .about-header {
     padding-bottom: 0.75rem;
     margin-bottom: 1rem;
     border-bottom: 2px solid var(--color-main);
@@ -403,6 +411,7 @@ section {
     font-size: var(--font-xl);
     font-weight: 600;
     color: var(--color-accent);
+    text-align: center;
 }
 
 /* SKILL LISTS */
@@ -419,9 +428,102 @@ section {
 .skill-card li {
     font-size: var(--font-base);
     color: var(--color-text);
+    text-align: center;
 }
 
 
+/* CONTACT SECTION - styled majority by CHatgpt*/
+
+#contact {
+    max-width: 1000px;
+    margin: var(--space-section) auto;
+    padding: 3rem;
+    background-color: var(--color-accent-light);
+    border-radius: var(--deep-radius);
+    text-align: center;
+}
+
+#contact h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: var(--font-section-title);
+    color: var(--color-accent);
+}
+
+#contact>p {
+    max-width: 650px;
+    margin: 0 auto 2rem;
+    font-size: var(--font-lg);
+}
+
+/* CONTACT FORM */
+
+.join-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.form-field-full {
+    grid-column: 1 / -1;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.85rem;
+    font: inherit;
+    border: 1px solid #a5c5cc;
+    border-radius: var(--radius);
+    background-color: var(--color-background);
+}
+
+.form-input:focus-visible {
+    outline: 3px solid var(--color-main);
+    outline-offset: 2px;
+}
+
+.form-button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding: 0.8rem 2rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-background);
+    background-color: var(--color-accent);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-button:hover {
+    background-color: var(--color-main);
+}
+
+/*FOOTER*/
+
+.footer-text {
+    margin: 0;
+    padding: 1rem 0;
+    font-size: var(--font-small);
+    color: var(--color-background);
+    text-align: center;
+    background-color: var(--color-accent);
+}
 
 /* MEDIA QUERIES */
 
@@ -435,6 +537,13 @@ section {
     .hero-photo {
         max-width: 350px;
     }
+
+
+    .work-grid,
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
 }
 
 /* MOBILE */
@@ -447,5 +556,24 @@ section {
 
     .hero-photo {
         max-width: 350px;
+    }
+
+    .work-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #contact {
+        padding: 2rem 1.25rem;
+        border-radius: 30px;
+    }
+
+    .join-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-field-full,
+    .form-button {
+        grid-column: auto;
     }
 }
