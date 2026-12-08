@@ -508,7 +508,7 @@ margin-bottom: 2rem;
 }
 
 .form-input:focus-visible {
-    outline: 3px solid var(--color-main);
+    outline: 3px solid var(--color-secondary);
     outline-offset: 2px;
 }
 
@@ -527,7 +527,7 @@ margin-bottom: 2rem;
 }
 
 .form-button:hover {
-    background-color: var(--color-main);
+    background-color: var(--color-secondary);
 }
 
 /*FOOTER*/
