@@ -16,11 +16,11 @@ all images are creditied to me as they are screenshots or photos of my work (or 
 
 lighthouse scores
 desktop
-    performance : 99
-    accessibility : 96
+    performance : 100
+    accessibility : 100
     SEO : 100
 
 mobile
-    performace : 89
-    accessibility : 96
+    performace : 98
+    accessibility : 100
     SEO : 100
